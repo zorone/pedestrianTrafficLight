@@ -27,6 +27,7 @@ void setup() {
     pinMode(carCountdownPin_RED, OUTPUT);
     pinMode(speakerPin, OUTPUT);
     pinMode(motionSensorSupplyPin, OUTPUT);
+    digitalWrite(speakerPin, HIGH);
     digitalWrite(motionSensorSupplyPin, HIGH);
 
     DEBUG_INFO("Wait for devices...");
@@ -88,7 +89,7 @@ void loop() {
     timeout[3] = millis() + 100ul;
     while(true) {
         if(isDue(timeout[2])) {
-            digitalWrite(speakerPin, LOW);
+            digitalWrite(speakerPin, HIGH);
             break;
         }
         if(isDue(timeout[3])) {
