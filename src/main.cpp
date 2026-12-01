@@ -27,7 +27,7 @@ void setup() {
     pinMode(carCountdownPin_RED, OUTPUT);
     pinMode(speakerPin, OUTPUT);
     pinMode(motionSensorSupplyPin, OUTPUT);
-    digitalWrite(speakerPin, HIGH);
+    digitalWrite(speakerPin, LOW);
     digitalWrite(motionSensorSupplyPin, HIGH);
 
     DEBUG_INFO("Wait for devices...");
@@ -79,11 +79,11 @@ void loop() {
     delay(2 * 1000ul + 50);
     digitalWrite(begStatusPin, LOW);
     digitalWrite(motionSensorSupplyPin, HIGH);
-    digitalWrite(speakerPin, LOW);
     digitalWrite(speakerPin, HIGH);
     changePedestrianLightSignal(green);
     changePedestrianCountdownSignal(green, show);
     DEBUG_INFO("Pedestrian: Green");
+    digitalWrite(speakerPin, LOW);
  
     delay(15 * 1000ul + 50);
     changePedestrianLightSignal(red);
