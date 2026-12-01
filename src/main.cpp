@@ -80,24 +80,12 @@ void loop() {
     digitalWrite(begStatusPin, LOW);
     digitalWrite(motionSensorSupplyPin, HIGH);
     digitalWrite(speakerPin, LOW);
+    digitalWrite(speakerPin, HIGH);
     changePedestrianLightSignal(green);
     changePedestrianCountdownSignal(green, show);
     DEBUG_INFO("Pedestrian: Green");
-
-    // Yield 15 seconds for pedestrian. Need to handle speaker too so it a bit messy.
-    timeout[2] = millis() + 15 * 1000ul + 50;
-    timeout[3] = millis() + 100ul;
-    while(true) {
-        if(isDue(timeout[2])) {
-            digitalWrite(speakerPin, HIGH);
-            break;
-        }
-        if(isDue(timeout[3])) {
-            timeout[3] = millis() + 100ul;
-            digitalWrite(speakerPin, !digitalRead(speakerPin));
-        }
-    }
-
+ 
+    delay(15 * 1000ul + 50);
     changePedestrianLightSignal(red);
     changePedestrianCountdownSignal(red, hide);
     DEBUG_INFO("Pedestrian: Red");
