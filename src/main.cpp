@@ -77,7 +77,6 @@ void loop() {
 
     delay(2 * 1000ul + 50);
     digitalWrite(begStatusPin, LOW);
-    digitalWrite(speakerPin, LOW);
     digitalWrite(motionSensorSupplyPin, HIGH);
     digitalWrite(speakerPin, HIGH);
     changePedestrianLightSignal(green);
